@@ -1,0 +1,287 @@
+
+=============================================================
+         FRESH TO HOME — FRONTEND PAGES DOCUMENTATION
+=============================================================
+
+This document describes all the pages present in the FreshToHome
+web application frontend, organised by user role and purpose.
+
+The frontend is built with React 18, TypeScript, Vite, TailwindCSS,
+and shadcn/ui components. Routing is handled by React Router.
+
+-------------------------------------------------------------
+1. PUBLIC PAGES (No login required)
+-------------------------------------------------------------
+
+1.1  Home Page
+     File     : src/pages/Home.tsx
+     Route    : /
+     Purpose  : The landing page of the application. It is the
+                first page any visitor sees.
+     Details  :
+       - Hero section with a large background image, headline
+         "Buy Fresh from Farmers", a brief description, and
+         call-to-action buttons (Start Shopping, Sign In).
+       - Features section highlighting three key benefits:
+         100% Fresh, No Middlemen, and Fast Delivery.
+       - Products section showing a curated set of sample
+         products with category filters (All, Fruits,
+         Vegetables, Grains) and a search bar.
+       - Parallax scroll effect on the hero image and
+         scroll-triggered fade-in animations on content sections.
+       - Navigation bar at the top and footer at the bottom.
+
+1.2  Login Page
+     File     : src/pages/auth/Login.tsx
+     Route    : /login
+     Purpose  : Allows existing users to sign in to their account.
+     Details  :
+       - Centered card layout with the Fresh To Home logo.
+       - Form fields: Email and Password.
+       - "Sign In" button that authenticates via the backend
+         API using JWT tokens.
+       - Link to the Register page for new users.
+       - Displays toast notifications for validation errors
+         or failed login attempts.
+
+1.3  Register Page
+     File     : src/pages/auth/Register.tsx
+     Route    : /register
+     Purpose  : Allows new users to create an account as either
+                a Customer or a Farmer.
+     Details  :
+       - Centered card layout with a role selection tab at the
+         top: "Customer" or "Farmer".
+       - Form fields: Full Name, Email, Password, Confirm
+         Password.
+       - Validates that passwords match and are at least 6
+         characters long.
+       - On successful registration the user is automatically
+         logged in and redirected to their role-specific
+         dashboard.
+       - Link to the Login page for existing users.
+
+1.4  Not Found Page (404)
+     File     : src/pages/NotFound.tsx
+     Route    : * (any unmatched route)
+     Purpose  : Displays a friendly 404 error when the user
+                navigates to a URL that does not exist.
+     Details  :
+       - Shows "404" heading and "Oops! Page not found" message.
+       - Provides a link back to the Home page.
+       - Logs the attempted route to the console for debugging.
+
+-------------------------------------------------------------
+2. SHARED AUTHENTICATED PAGE
+-------------------------------------------------------------
+
+2.1  Profile Page
+     File     : src/pages/ProfilePage.tsx
+     Route    : /profile
+     Access   : All authenticated users (Customer, Farmer, Admin)
+     Purpose  : Lets any logged-in user view and update their
+                profile information and change their password.
+     Details  :
+       - Displays user name, email, and role (with a colour-
+         coded badge).
+       - "Update Profile" form to change name and email.
+       - "Change Password" form with current password, new
+         password, and confirm new password fields.
+       - Calls the backend API to persist changes.
+       - Shows success/error toast notifications.
+
+-------------------------------------------------------------
+3. CUSTOMER PAGES (Role: customer)
+-------------------------------------------------------------
+
+3.1  Customer Dashboard
+     File     : src/pages/customer/CustomerDashboard.tsx
+     Route    : /customer-dashboard
+     Access   : Customers only
+     Purpose  : The main shopping page for customers to browse
+                and add products to their cart.
+     Details  :
+       - Welcome banner: "Welcome Customer, shop fresh today!"
+       - Search bar to find products by name.
+       - Category filter buttons: All, Fruits, Vegetables,
+         Grains.
+       - Products grid showing cards fetched from the backend
+         API. Each card displays the product image, name,
+         farmer name, price, and an "Add to Cart" button.
+       - Products are fetched live from the backend (not the
+         mock data used on the Home page).
+       - Cart data is stored in the browser's localStorage.
+
+3.2  Cart Page
+     File     : src/pages/customer/Cart.tsx
+     Route    : /customer-dashboard/cart
+     Access   : Customers only
+     Purpose  : Lets the customer review items in their cart,
+                adjust quantities, and place an order.
+     Details  :
+       - Lists all cart items with product image, name, farmer
+         name, price, and quantity controls (+/- buttons).
+       - Remove button (trash icon) to delete an item.
+       - Order Summary sidebar showing subtotal, delivery
+         (free), and total amount.
+       - Shipping Address input field.
+       - "Place Order" button that sends the order to the
+         backend API, clears the cart, and redirects to the
+         Orders page.
+       - Shows an empty-cart illustration when no items are
+         present, with a "Start Shopping" button.
+
+3.3  Orders Page
+     File     : src/pages/customer/Orders.tsx
+     Route    : /customer-dashboard/orders
+     Access   : Customers only
+     Purpose  : Shows the customer a history of all their
+                placed orders.
+     Details  :
+       - Fetches orders from GET /api/orders/my-orders.
+       - Each order is displayed in a card showing:
+         Order ID (last 6 characters), status badge (colour-
+         coded: Pending, Accepted, Out for Delivery,
+         Delivered, Rejected, Cancelled), date, list of items
+         with quantities and prices, and total amount.
+       - Empty state with "No orders yet" message if there
+         are no orders.
+
+-------------------------------------------------------------
+4. FARMER PAGES (Role: farmer)
+-------------------------------------------------------------
+
+4.1  Farmer Dashboard
+     File     : src/pages/farmer/FarmerDashboard.tsx
+     Route    : /farmer-dashboard
+     Access   : Farmers only
+     Purpose  : The main management page for farmers to view,
+                edit, and delete their own products.
+     Details  :
+       - Welcome banner: "Welcome Farmer, manage your fresh
+         produce below!"
+       - "Add Product" button in the header.
+       - Table listing all of the farmer's products with
+         columns: Image, Name, Category, Price (₹), Stock,
+         and Actions (Edit and Delete buttons).
+       - Products are fetched from GET /api/products/my-products.
+       - Delete button removes the product via the API.
+       - Empty state with "No products yet" message and
+         "Add Product" button.
+
+4.2  Add Product Page
+     File     : src/pages/farmer/AddProduct.tsx
+     Route    : /farmer-dashboard/add-product
+     Access   : Farmers only
+     Purpose  : Lets the farmer create a new product listing.
+     Details  :
+       - Form fields: Product Name, Product Image (file
+         upload with drag-and-drop area, preview, max 5 MB),
+         Price (₹), Quantity (kg), and Category (dropdown:
+         Fruits, Vegetables, Grains).
+       - Image is uploaded to the backend via multipart form
+         data. If no image is selected a default placeholder
+         is used.
+       - On success, redirects back to the Farmer Dashboard.
+       - Cancel button to go back without saving.
+
+4.3  Farmer Orders Page
+     File     : src/pages/farmer/FarmerOrders.tsx
+     Route    : /farmer-dashboard/orders
+     Access   : Farmers only
+     Purpose  : Shows the farmer all orders placed by customers
+                that contain their products.
+     Details  :
+       - Fetches orders from GET /api/orders/farmer-orders.
+       - Each order card shows: Order ID, status badge
+         (colour-coded), date, list of items with quantities
+         and prices, and total amount.
+       - Empty state: "No orders yet — Orders from customers
+         will appear here."
+
+-------------------------------------------------------------
+5. ADMIN PAGES (Role: admin)
+-------------------------------------------------------------
+
+5.1  Admin Dashboard
+     File     : src/pages/admin/AdminDashboard.tsx
+     Route    : /admin-dashboard
+     Access   : Admins only
+     Purpose  : Provides an overview of platform-wide statistics
+                and recent activity.
+     Details  :
+       - Welcome banner: "Welcome Admin, manage the Fresh To
+         Home system!"
+       - Four stat cards: Total Users (with customer/farmer
+         breakdown), Total Products, Total Orders, and
+         Revenue (₹).
+       - Recent Activity panel listing events like new farmer
+         registrations, products added, and orders completed.
+       - Platform Health panel with progress bars for Active
+         Users %, Product Availability %, and Order
+         Fulfillment %.
+
+5.2  Manage Users Page
+     File     : src/pages/admin/ManageUsers.tsx
+     Route    : /admin-dashboard/users
+     Access   : Admins only
+     Purpose  : Lets the admin view and delete users on the
+                platform.
+     Details  :
+       - Table listing all users with columns: Name, Email,
+         Role (colour-coded badge), and Actions.
+       - Delete button (trash icon) to remove a user. Admin
+         users cannot be deleted (button is hidden).
+       - User count shown in card header.
+
+5.3  Manage Products Page
+     File     : src/pages/admin/ManageProducts.tsx
+     Route    : /admin-dashboard/products
+     Access   : Admins only
+     Purpose  : Lets the admin view and remove any product
+                listing on the platform.
+     Details  :
+       - Table listing all products with columns: Name,
+         Farmer, Category, Price (₹), Stock, and Actions.
+       - Delete button (trash icon) to remove a product.
+       - Product count shown in card header.
+
+5.4  Manage Orders Page
+     File     : src/pages/admin/ManageOrders.tsx
+     Route    : /admin-dashboard/orders
+     Access   : Admins only
+     Purpose  : Lets the admin view every order placed on the
+                platform.
+     Details  :
+       - Table listing all orders with columns: Order ID
+         (last 6 chars), Items count, Amount (₹), Status
+         (colour-coded badge), and Date.
+       - Order count shown in card header.
+
+-------------------------------------------------------------
+SUMMARY TABLE
+-------------------------------------------------------------
+
+  #   Page                Route                          Role
+ ---  ------------------  -----------------------------  --------
+  1   Home                /                              Public
+  2   Login               /login                         Public
+  3   Register            /register                      Public
+  4   Not Found (404)     *                              Public
+  5   Profile             /profile                       All Auth
+  6   Customer Dashboard  /customer-dashboard            Customer
+  7   Cart                /customer-dashboard/cart        Customer
+  8   Orders              /customer-dashboard/orders      Customer
+  9   Farmer Dashboard    /farmer-dashboard              Farmer
+ 10   Add Product         /farmer-dashboard/add-product  Farmer
+ 11   Farmer Orders       /farmer-dashboard/orders       Farmer
+ 12   Admin Dashboard     /admin-dashboard               Admin
+ 13   Manage Users        /admin-dashboard/users         Admin
+ 14   Manage Products     /admin-dashboard/products      Admin
+ 15   Manage Orders       /admin-dashboard/orders        Admin
+
+Total: 15 pages (4 public + 1 shared + 3 customer + 3 farmer + 4 admin)
+
+=============================================================
+                     END OF DOCUMENT
+=============================================================

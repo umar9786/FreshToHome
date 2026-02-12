@@ -1,0 +1,60 @@
+# Project Status Tracking — FreshToHome
+
+## ✅ COMPLETED
+
+### Frontend (React + Vite + TypeScript + TailwindCSS)
+- [x] Project Setup (Vite + React + TypeScript)
+- [x] TailwindCSS Configuration
+- [x] UI Component Library (shadcn/ui — 49 components)
+- [x] Routing (React Router DOM with role-based protection)
+- [x] AuthContext — Real JWT authentication via backend API
+- [x] Login Page — Connected to /api/auth/login
+- [x] Register Page — Connected to /api/auth/register
+- [x] Home Page — Hero section, features, product showcase
+- [x] Customer Dashboard — Fetches products from API with search & filter
+- [x] Cart Page — Places orders via API (with shipping address)
+- [x] Customer Orders — Fetches orders from API
+- [x] Farmer Dashboard — Fetches farmer's products from API
+- [x] Add Product Page — Creates products via API
+- [x] Farmer Orders — Fetches farmer orders from API
+- [x] Admin Dashboard — Stats overview
+- [x] Manage Users — Fetches/deletes users via API
+- [x] Manage Products — Fetches/deletes products via API
+- [x] Manage Orders — Fetches orders via API
+- [x] Protected Routes (ProtectedRoute component with role-based access)
+- [x] Navbar and Footer components
+
+### Backend (Node.js + Express + MongoDB)
+- [x] Express server setup with CORS + JSON middleware
+- [x] MongoDB connection via Mongoose (config/db.js)
+- [x] User Model — bcrypt password hashing, role-based (customer/farmer/admin)
+- [x] Product Model — name, image, price, quantity, category, farmerId
+- [x] Order Model — customerId, farmerId, products, status, payment
+- [x] Auth Controller — Register (bcrypt), Login (JWT), Get/Update Profile
+- [x] Product Controller — CRUD with search/filter, ownership checks
+- [x] Order Controller — Create, customer/farmer/admin views, status updates
+- [x] User Controller — Admin: list all users, delete users
+- [x] Payment Controller — Simulated card payment
+- [x] Auth Middleware — Real JWT token verification + role authorization
+- [x] Routes: /api/auth, /api/products, /api/orders, /api/users, /api/payments
+- [x] Health check endpoint: GET /api/health
+- [x] Error handling middleware
+
+### Security
+- [x] Password hashing with bcrypt (salt rounds: 10)
+- [x] JWT authentication (30-day expiry)
+- [x] Role-based authorization middleware
+- [x] Protected API routes
+- [x] Input validation on all endpoints
+
+## 📋 OPTIONAL ENHANCEMENTS (Future)
+- [ ] Postman collection / API documentation (Swagger)
+- [ ] Production deployment guide
+- [ ] Unit tests
+- [ ] Profile update UI page
+- [x] Profile update UI page (Created `ProfilePage.tsx`, added `/profile` route)
+- [ ] Real payment gateway integration
+- [x] Image upload for products (Multer backend + file upload UI in AddProduct)
+
+
+
